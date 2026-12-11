@@ -1,0 +1,25 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies and build output
+node_modules/
+/frontend/dist/
+/backend/dist/
+
+# Generated SQLite databases and journals
+/backend/data/*.db
+/backend/data/*.db-*
+/backend/data/*.sqlite
+/backend/data/*.sqlite-*
+/backend/data/*.sqlite3
+/backend/data/*.sqlite3-*
+
+.DS_Store

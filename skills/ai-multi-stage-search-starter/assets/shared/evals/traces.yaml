@@ -1,0 +1,7 @@
+cases:
+  - query: Hurricane forecast
+    expected_id: hurricane-forecast
+    expected_source_url: https://www.nhc.noaa.gov/
+  - query: Recent earthquakes
+    expected_id: earthquake-monitoring
+    expected_source_url: https://www.usgs.gov/programs/earthquake-hazards

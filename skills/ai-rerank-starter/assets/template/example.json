@@ -1,0 +1,8 @@
+{
+  "query": "Where can I renew a passport?",
+  "candidates": [
+    {"id": "1", "text": "Renew a fishing license at the county office."},
+    {"id": "2", "text": "Passport renewals can be submitted online or by mail."},
+    {"id": "3", "text": "Apply in person for your first passport."}
+  ]
+}

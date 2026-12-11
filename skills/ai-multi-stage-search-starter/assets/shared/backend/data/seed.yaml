@@ -1,0 +1,13 @@
+records:
+  - id: hurricane-forecast
+    title: Hurricane forecasts and advisories
+    category: weather
+    text: The National Hurricane Center publishes tropical cyclone forecasts and advisories. Its forecast products include storm tracks, watches, and warnings.
+    source_url: https://www.nhc.noaa.gov/
+    tags: [hurricane, forecast, storm, advisories]
+  - id: earthquake-monitoring
+    title: Recent earthquakes and monitoring
+    category: seismology
+    text: The USGS Earthquake Hazards Program publishes recent earthquake reports with locations and magnitudes. Its maps and event pages show where earthquakes have occurred.
+    source_url: https://www.usgs.gov/programs/earthquake-hazards
+    tags: [earthquake, earthquakes, magnitude, monitoring]

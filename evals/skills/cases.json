@@ -1,0 +1,34 @@
+{
+  "search": {
+    "skill": "ai-search-starter",
+    "prompt": "Scaffold a tiny semantic search demo over two example records in a JSON file. Rank results in one pass with local sentence embeddings.",
+    "files": ["records.json", "uv.lock", "eval.py"],
+    "title": "Semantic Search"
+  },
+  "multi-stage-python": {
+    "skill": "ai-multi-stage-search-starter",
+    "backend": "python",
+    "prompt": "Scaffold a Python search app with source ingestion, candidate filtering in SQLite, embedding scores, and a final reranking pass.",
+    "files": ["backend/src/main.py", "uv.lock", "evals/run.py", "evals/traces.yaml", "frontend/package-lock.json"],
+    "title": "Multi-stage AI Search Starter"
+  },
+  "multi-stage-node": {
+    "skill": "ai-multi-stage-search-starter",
+    "backend": "node",
+    "prompt": "Scaffold a TypeScript and Node.js search app that ingests seed records into SQLite, filters candidates, scores them with embeddings, and reranks them.",
+    "files": ["backend/src/main.ts", "package-lock.json", "evals/run.ts", "evals/traces.yaml", "frontend/package-lock.json"],
+    "title": "Multi-stage AI Search Starter"
+  },
+  "extract": {
+    "skill": "ai-extract-starter",
+    "prompt": "Scaffold a small Python app that takes a pasted notice and returns its agency and deadline with exact quotes supporting each value.",
+    "files": ["app.py", "uv.lock", "evaluate.py"],
+    "title": "Notice extraction"
+  },
+  "rerank": {
+    "skill": "ai-rerank-starter",
+    "prompt": "Scaffold an app where I supply a query and my own list of candidate passages. Use a local cross-encoder to reorder the supplied candidates.",
+    "files": ["example.json", "uv.lock", "eval.py"],
+    "title": "Rerank Starter"
+  }
+}

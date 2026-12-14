@@ -29,7 +29,7 @@ In the generated project:
 1. Run `make setup` to install dependencies.
 2. Run `make eval` to check that the deadline query ranks `filing-cutoff` first and the recording query ranks `hearing-audio` first.
 3. Start `make dev` and check that the home page loads and `/api/search?q=When%20is%20my%20application%20due%3F` returns `filing-cutoff` first. If the default port is busy, use `make dev PORT=8001` or another free port. Stop the verification server unless the user asks to keep it running.
-4. Report the project path, check results, any blockers, and `make dev` as the startup command.
+4. Report the absolute project path, check results, and any blockers. Start the startup code block with `cd "<absolute project path>"`, using the actual path and quoting it for the shell. Put `make dev` on the next line.
 
 ## Usage Examples
 

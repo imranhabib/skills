@@ -58,7 +58,7 @@ export default function App() {
     <main className="min-h-screen bg-paper px-5 pb-16 text-ink sm:px-8">
       <div className="mx-auto max-w-3xl pt-12 sm:pt-20">
         <header className="border-t-4 border-accent pt-8 sm:pt-10">
-          <h1 className="font-serif text-4xl tracking-tight sm:text-6xl">Search public sources</h1>
+          <h1 className="font-serif text-4xl tracking-tight sm:text-6xl">Phased Ranking Search</h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
             Search the starter collection and see why each source matches.
           </p>

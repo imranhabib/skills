@@ -29,7 +29,7 @@ In the generated project:
 1. Run `make setup` to install dependencies.
 2. Run `make eval` to check that candidate `2` moves to first, every candidate keeps its ID and text, and scores are in descending order.
 3. Start `make dev`. Check that the home page loads and the prefilled query ranks the passport renewal passage first. If the default port is busy, use `make dev PORT=8001` or another free port. Stop the verification server unless the user asks to keep it running.
-4. Report the project path, check results, any blockers, and `make dev` as the startup command.
+4. Report the absolute project path, check results, and any blockers. Start the startup code block with `cd "<absolute project path>"`, using the actual path and quoting it for the shell. Put `make dev` on the next line.
 
 ## Usage Examples
 

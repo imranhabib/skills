@@ -30,7 +30,7 @@ In the generated project:
 1. Run `make setup` to install dependencies.
 2. Run `make eval` to check the top result and source link for both seeded queries in `evals/traces.yaml`.
 3. Start `RERANK_MODE=demo make dev` to seed SQLite, build the frontend, and serve the app. Check that the home page loads and `/api/search?q=Hurricane%20forecast` returns `hurricane-forecast` first with its source link. If the default port is busy, use `RERANK_MODE=demo make dev PORT=8001` or another free port. Stop the verification server unless the user asks to keep it running.
-4. Report the project path, selected backend, check results, any blockers, and `make dev` as the startup command.
+4. Report the absolute project path, selected backend, check results, and any blockers. Start the startup code block with `cd "<absolute project path>"`, using the actual path and quoting it for the shell. Put `make dev` on the next line.
 
 ## Usage Examples
 

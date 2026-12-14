@@ -37,7 +37,7 @@ The skill copies a bundled template and verifies the generated app. Each project
 
 ## Evaluate the recipes
 
-The maintainer suite lives in [`evals/skills/`](evals/skills/). Run these commands from the repository root.
+The maintainer suite is kept locally in `evals/skills/`. If you have a local copy, run these commands from the repository root.
 
 ### Standalone installs
 

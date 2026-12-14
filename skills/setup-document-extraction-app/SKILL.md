@@ -29,7 +29,7 @@ In the generated project:
 1. Run `make setup` to install dependencies.
 2. Run `make eval` to check exact values and quotes for a complete notice and a `null` deadline for a notice with only a posting date.
 3. Start `EXTRACT_MODE=demo make dev`. Check that the home page loads and the prefilled notice returns Riverton Planning Office and June 15, 2027 with their exact source quotes. If the default port is busy, use `EXTRACT_MODE=demo make dev PORT=8001` or another free port. Stop the verification server unless the user asks to keep it running.
-4. Report the project path, check results, any blockers, and `make dev` as the startup command.
+4. Report the absolute project path, check results, and any blockers. Start the startup code block with `cd "<absolute project path>"`, using the actual path and quoting it for the shell. Put `make dev` on the next line.
 
 ## Usage Examples
 

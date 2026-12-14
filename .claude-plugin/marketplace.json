@@ -1,0 +1,20 @@
+{
+  "name": "imranhabib",
+  "owner": {
+    "name": "Imran Habib",
+    "url": "https://www.imranhabib.dev"
+  },
+  "description": "Imran Habib's skills for supercharged engineering, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "imranhabib-skills",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Imran Habib's agent skills for supercharged engineering.",
+      "category": "engineering",
+      "keywords": [
+        "runnable-demos"
+      ]
+    }
+  ]
+}

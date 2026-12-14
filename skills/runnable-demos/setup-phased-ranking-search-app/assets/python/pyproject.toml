@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["httpx"]
+dev = ["httpx2"]
 
 [tool.uv]
 package = false

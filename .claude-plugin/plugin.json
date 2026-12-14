@@ -1,0 +1,21 @@
+{
+  "name": "imranhabib-skills",
+  "version": "1.0.0",
+  "description": "Imran Habib's agent skills for supercharged engineering.",
+  "author": {
+    "name": "Imran Habib",
+    "url": "https://www.imranhabib.dev"
+  },
+  "homepage": "https://www.imranhabib.dev",
+  "repository": "https://github.com/imranhabib/skills",
+  "license": "MIT",
+  "keywords": [
+    "runnable-demos"
+  ],
+  "skills": [
+    "./skills/runnable-demos/setup-semantic-search-app",
+    "./skills/runnable-demos/setup-phased-ranking-search-app",
+    "./skills/runnable-demos/setup-document-extraction-app",
+    "./skills/runnable-demos/setup-reranking-app"
+  ]
+}

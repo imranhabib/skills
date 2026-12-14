@@ -1,66 +1,66 @@
-# Skills
+# Imran Habib's Skills
 
-A collection of reusable skills for coding agents. Each skill includes instructions and the files it needs to run on its own.
+[![skills.sh](https://skills.sh/b/imranhabib/skills)](https://skills.sh/imranhabib/skills)
+
+Agent skills that build small, runnable AI apps you can try in minutes.
+
+Each skill scaffolds a working app with a browser demo, an API, and a local eval that checks the feature through that API. The apps are small on purpose: read them in one sitting, change them, and use them as the starting point for your own work. They run locally without an API key by default.
 
 ## Installation
 
-Install the full collection with the [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill). With Node.js 22.20 or newer, run this from the project where you want to use the skills.
+### 1. Get the skills
 
-```sh
-npx skills@latest add imranhabib/skills --skill '*'
-```
-
-Choose your agent when prompted. Add `--global` to make the skills available across your projects, or use `--agent codex` or `--agent claude-code` to choose the agent from the command line.
-
-To install from a local checkout, replace `imranhabib/skills` with the path to that checkout. Run `npx skills@latest update` to update skills installed from GitHub.
-
-### Claude Code plugin
-
-In Claude Code, add this repository as a plugin marketplace and install the plugin:
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```text
 /plugin marketplace add imranhabib/skills
 /plugin install imranhabib-skills@imranhabib
 ```
 
-On Claude Code 2.1.275 or newer, you can do both in one step:
+</details>
 
-```text
-/plugin install imranhabib-skills --marketplace imranhabib/skills
-```
+<details>
+<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
 
-The plugin skills are named with the plugin prefix, for example `/imranhabib-skills:setup-semantic-search-app`. Claude Code can also choose a skill when your request matches its description.
-
-## Skills
-
-### Runnable Demos
-
-Scaffold small, runnable apps with a browser demo, an API, and a local eval. Each generated app includes its own setup and verification instructions.
-
-| Skill | What it builds |
-| --- | --- |
-| [setup-semantic-search-app](skills/runnable-demos/setup-semantic-search-app/SKILL.md) | Rank a small collection of records by meaning using local embeddings. |
-| [setup-phased-ranking-search-app](skills/runnable-demos/setup-phased-ranking-search-app/SKILL.md) | Ingest records into SQLite, score candidates with embeddings, and rerank the shortlist. Choose Python or Node.js. |
-| [setup-document-extraction-app](skills/runnable-demos/setup-document-extraction-app/SKILL.md) | Extract fields from a notice and show the exact source quote for each field. |
-| [setup-reranking-app](skills/runnable-demos/setup-reranking-app/SKILL.md) | Reorder a supplied list of candidates by relevance to a query. |
-
-#### Install one demo
+Run this from the project where you want to use the skills:
 
 ```sh
-npx skills@latest add imranhabib/skills --skill setup-semantic-search-app
+npx skills@latest add imranhabib/skills -a <agent>  # codex, cursor, opencode, windsurf, amp; omit -a to choose
 ```
 
-```sh
-npx skills@latest add imranhabib/skills --skill setup-phased-ranking-search-app
-```
+When the installer asks which skills to take, include `setup-imran-habib-skills`. Add `--global` to make the skills available across your projects. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
 
-```sh
-npx skills@latest add imranhabib/skills --skill setup-document-extraction-app
-```
+</details>
 
-```sh
-npx skills@latest add imranhabib/skills --skill setup-reranking-app
-```
+### 2. Run `/setup-imran-habib-skills`
+
+Run it once on each machine. It will:
+
+- Check for the tools the demos need: Python 3.12 or newer, uv, Make, Node.js 24.12 or newer, and npm
+- Suggest an install command for each missing tool, and run it only after you approve it
+- Tell you which demos are ready
+
+With the Claude Code plugin, the full name is `/imranhabib-skills:setup-imran-habib-skills`.
+
+### 3. Ask for a demo
+
+Describe the app you want, for example:
+
+> Build a small app that searches sample records by meaning using local embeddings.
+
+The agent picks the matching skill, generates the app, and runs its checks. Each app supports `make setup`, `make dev`, and `make eval`.
+
+## Reference
+
+### Engineering
+
+Scaffold small, runnable apps with a browser demo, an API, and a local eval.
+
+- **[setup-semantic-search-app](./skills/engineering/setup-semantic-search-app/SKILL.md)**: Rank a small collection of records by meaning using local embeddings.
+- **[setup-phased-ranking-search-app](./skills/engineering/setup-phased-ranking-search-app/SKILL.md)**: Ingest records into SQLite, score candidates with embeddings, and rerank the shortlist. Choose Python or Node.js.
+- **[setup-document-extraction-app](./skills/engineering/setup-document-extraction-app/SKILL.md)**: Extract fields from a notice and show the exact source quote for each field.
+- **[setup-reranking-app](./skills/engineering/setup-reranking-app/SKILL.md)**: Reorder a supplied list of candidates by relevance to a query.
 
 ## Contributing
 

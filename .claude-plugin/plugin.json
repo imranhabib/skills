@@ -10,12 +10,13 @@
   "repository": "https://github.com/imranhabib/skills",
   "license": "MIT",
   "keywords": [
-    "runnable-demos"
+    "engineering"
   ],
   "skills": [
-    "./skills/runnable-demos/setup-semantic-search-app",
-    "./skills/runnable-demos/setup-phased-ranking-search-app",
-    "./skills/runnable-demos/setup-document-extraction-app",
-    "./skills/runnable-demos/setup-reranking-app"
+    "./skills/engineering/setup-imran-habib-skills",
+    "./skills/engineering/setup-semantic-search-app",
+    "./skills/engineering/setup-phased-ranking-search-app",
+    "./skills/engineering/setup-document-extraction-app",
+    "./skills/engineering/setup-reranking-app"
   ]
 }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Document Extraction App</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f7f2; color: #15251f; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 45rem; margin: clamp(2rem, 8vw, 5rem) auto; padding: 0 1.25rem; }
+    h1 { font: 600 clamp(2.2rem, 6vw, 3.6rem)/1.1 Georgia, serif; margin: 0; }
+    label { display: block; font-weight: 650; margin: 1.5rem 0 .45rem; }
+    textarea { width: 100%; resize: vertical; min-height: 10rem; padding: .85rem; }
+    textarea, article { background: #fff; border: 1px solid #bcc9be; border-radius: .5rem; color: inherit; font: inherit; }
+    button { background: #175747; color: #fff; padding: .65rem 1rem; border: 0; border-radius: .4rem; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    :focus-visible { outline: .18rem solid #225e8d; outline-offset: .15rem; }
+    article { padding: .9rem 1rem; margin-top: .8rem; overflow-wrap: anywhere; }
+    article h2 { font-size: 1.05rem; margin: 0; }
+    article p { margin: .3rem 0; }
+    blockquote { margin: .5rem 0 0; padding-left: .65rem; border-left: .2rem solid #92b3a6; white-space: pre-wrap; }
+    #status { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Document Extraction App</h1>
+    <p>Find the agency and deadline in a notice, with a quote for each field.</p>
+    <form>
+      <label for="source">Source text</label>
+      <textarea id="source" maxlength="5000" required>Notice of public hearing
+Agency: Riverton Planning Office
+Deadline: June 15, 2027
+Public comments are welcome.</textarea>
+      <button type="submit">Extract fields</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="results" aria-label="Extracted fields"></section>
+  </main>
+  <script type="module">
+    const form = document.querySelector('form');
+    const button = form.querySelector('button');
+    const source = document.querySelector('#source');
+    const status = document.querySelector('#status');
+    const results = document.querySelector('#results');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      results.replaceChildren();
+      status.textContent = 'Extracting…';
+
+      try {
+        const response = await fetch('/api/extract', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: source.value }),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(typeof data.detail === 'string' ? data.detail : 'Check the source text and try again.');
+        }
+
+        status.textContent = data.mode === 'llm' ? 'Model extraction' : 'Demo extraction uses labeled lines';
+        for (const [key, label] of [['agency', 'Agency'], ['deadline', 'Deadline']]) {
+          const field = data.fields[key];
+          const card = document.createElement('article');
+          const heading = document.createElement('h2');
+          heading.textContent = label;
+          const value = document.createElement('p');
+          value.textContent = field?.value ?? 'Not stated';
+          card.append(heading, value);
+          if (field) {
+            const quote = document.createElement('blockquote');
+            quote.textContent = field.quote;
+            card.append(quote);
+          }
+          results.append(card);
+        }
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

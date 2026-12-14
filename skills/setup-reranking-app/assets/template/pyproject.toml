@@ -1,0 +1,12 @@
+[project]
+name = "reranking-app"
+version = "0.1.0"
+description = "Rerank supplied candidates with a local cross-encoder."
+requires-python = ">=3.12"
+dependencies = ["fastapi", "fastembed", "pydantic", "uvicorn"]
+
+[dependency-groups]
+dev = ["httpx2"]
+
+[tool.uv]
+package = false
